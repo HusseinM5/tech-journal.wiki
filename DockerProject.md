@@ -5,7 +5,7 @@ Our project is about creating a fake password checker page that steals user’s 
 
 ## Deploying Docker Containers:
  
-We automated the process of deploying the Docker Containers, but still you have to make small modifications to the script to work. Go to the following link and download all the files in it. Upload it to your personal Github account. Go through all the files and change any place that have “mohammed” in it to your name (note: if you are reuploading it to your github you will have to change the URLs in script.sh, check Figure 1-1 for more details)
+We automated the process of deploying the Docker Containers, but still you have to make small modifications to the script to work. Go to the following [link](https://github.com/HusseinM5/tech-journal/tree/main/SYS265/DockerProject) and download all the files in it. Upload it to your personal Github account. Go through all the files and change any place that have “mohammed” in it to your name (note: if you are reuploading it to your github you will have to change the URLs in script.sh, check Figure 1-1 for more details)
 
 ![](https://raw.githubusercontent.com/HusseinM5/tech-journal/main/SYS265/DockerProject/imgs/image1.png)
 
