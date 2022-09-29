@@ -30,13 +30,13 @@ Figure 1-2: Running script.sh
 Figure 1-3: End of running script.sh
 
 
-Now you should be able to visit http://docker01-<yourname>:8000/ to view the web site:
+Now you should be able to visit `http://docker01-yourname:8000/` to view the web site:
 
 ![](https://raw.githubusercontent.com/HusseinM5/tech-journal/main/SYS265/DockerProject/imgs/image4.png)
 
 Figure 1-4: Passw0rd Checker
 
-If you browse to http://docker01-<yourname>:8080 you will see the Database running:
+If you browse to `http://docker01-yourname:8080` you will see the Database running:
 
 ![](https://raw.githubusercontent.com/HusseinM5/tech-journal/main/SYS265/DockerProject/imgs/image5.png)
 
