@@ -30,7 +30,7 @@ $ sudo firewall-cmd --add-port=514/udp
 Create the following file `etc/rsyslog.d/sec350.conf` and add the following content to it:
 
 ```
-user.notice @192.168.0.55
+user.notice @172.16.50.5
 ```
 
 Restart the logger utility, and you can send a message using this command:
