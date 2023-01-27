@@ -58,3 +58,13 @@ commit
 save
 exit
 ```
+
+## Change password
+
+In vyos we can change a user password using the following command:
+
+```
+set system login user <username> authentication plaintext-password <password>
+```
+
+You will have to commit and save the configuration after doing that.
