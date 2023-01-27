@@ -39,3 +39,27 @@ $ logger -t test ThisIsATestMessage
 ```
 
 On the server side you should be able to see the message by reading this file `/var/log/messages`.
+
+## Log Organization (log01)
+
+Open `/etc/rsyslog.conf` and comment these lines:
+
+```
+module(load="imudp")
+input(type="imudp" port="514")
+
+module(load="imtcp")
+input(type="imtcp" port="514")
+```
+
+After that run the following commands:
+
+```
+# cd /etc/rsyslog.d/
+# wget https://raw.githubusercontent.com/gmcyber/sec350-share/main/03-sec350.conf
+# systemctl restart rsyslog
+```
+
+## Logging Authorization Events
+
+In the case of `web01` all you have to do 
