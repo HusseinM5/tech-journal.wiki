@@ -23,3 +23,7 @@ $ActionFileDefaultTemplate RSYSLOG_TraditionalFileFormat
 ```
 
 And make sure to restart the rsyslog service
+
+```
+$ sudo systemctl restart rsyslog
+```
