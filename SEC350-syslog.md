@@ -60,6 +60,22 @@ After that run the following commands:
 # systemctl restart rsyslog
 ```
 
+Now you can check `/var/log/remote-syslog` where all the logs will be saved for each host.
+
 ## Logging Authorization Events
 
-In the case of `web01` all you have to do 
+In the case of `web01` all you have to do is open `/etc/rsyslog.d/sec350.conf` and add the following line to it:
+
+```
+authpriv.* @172.16.50.5
+```
+
+In the case of `fw01` which is a vyos system, you have to run the following commands to have your authorization logs saved:
+
+```
+configure
+set system syslog host 172.16.50.5 facility authpriv level info
+commit
+save
+exit
+```
