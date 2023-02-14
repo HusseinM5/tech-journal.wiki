@@ -68,3 +68,97 @@ set system login user <username> authentication plaintext-password <password>
 ```
 
 You will have to commit and save the configuration after doing that.
+
+## Updating VYOS
+
+You can update vyos using the following command:
+
+```
+add system image <image link>
+```
+
+Images can be found here: https://vyos.net/get/
+
+## RIP Configuration
+
+You can advertise network over any interface using RIP by running the following commands:
+
+```
+set protocols rip interface <int>
+set protocols rip network <network address>/<CIDR>
+```
+
+## Firewall Configuration
+
+We can create a new firewall using the following command:
+
+```
+set firewall name <name> default-action accept
+```
+
+Other actions for the firewall could be: drop, reject, and return (there are more)
+
+We can log the firewall rule using this command:
+
+```
+set firewall name <name> enable-default-log
+```
+
+We can now create a rule for a firewall using the following command:
+
+```
+set firewall name <name> rule <number> action <accept | drop>
+```
+
+As I said earlier there are more actions, but we can also add a description to the rule by executing the following command:
+
+```
+set firewall name <name> rule <number> description "<description>"
+```
+
+We can match an address or port using the following commands:
+
+```
+# Address
+set firewall name <name> rule <number> < source | destination > address <address>
+
+# Port
+set firewall name <name> rule <number> < source | destination > port <number>
+```
+
+We also have to select the protocol using this command:
+```
+set firewall name <name> rule <number> protocol < tcp | udp | tcp_udp | all >
+```
+
+The last thing is setting the connection state (In our case we only used established, but there are more states):
+```
+set firewall name <name> rule <number> state established <enable | disable>
+```
+
+## Zones configuration
+
+We can create a zone and link it to a interface using the following command:
+
+```
+set zone-policy zone <name> interface <int>
+``` 
+
+You can also use this command for the same result, but in the newer vyos versions:
+```
+set firewall zone <name> interface <int>
+```
+
+Now we will have to assign the firewall to a zone by executing the following command:
+```
+set firewall zone <dest_zone> from <src_zone> firewall name <firewall_name>
+```
+
+## Debugging firewall
+
+We can debug our firewall cofiguration by reading the `/var/log/messages` file. We could also filter for a specific port number using `grip`. For example we can find out why our Wazuh agent is failing to communicate with the server using the following command:
+
+```
+cat /var/log/messages | grep 1514 | head -1
+```
+This step could be used for any other port
